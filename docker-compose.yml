@@ -1,0 +1,11 @@
+services:
+  purple-victim:
+    image: ubuntu:22.04
+    container_name: purple-victim
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command: >
+      /bin/sh -c "mkdir -p /var/log && touch /var/log/purple_audit.jsonl && tail -f /dev/null"
+    restart: unless-stopped
